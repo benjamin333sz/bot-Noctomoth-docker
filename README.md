@@ -2,6 +2,8 @@
 
 A mysterious voice-only bot that lurks in your Discord voice channels.
 
+README NEED TO BE UPDATED 
+
 ---
 
 ## Features

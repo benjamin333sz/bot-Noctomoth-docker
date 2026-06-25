@@ -1,0 +1,26 @@
+services:
+  noctomoth:
+    build: .
+    image: noctomoth:latest
+    restart: unless-stopped
+    environment:
+      # ── Required ──────────────────────────────────────────────────
+      DISCORD_TOKEN: "${DISCORD_TOKEN}"
+
+      # ── Optional: only needed for /start-noctomoth-listening ──────
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+
+      # ── Timing (seconds) ──────────────────────────────────────────
+      INTERVAL_MIN: "${INTERVAL_MIN:-120}"
+      INTERVAL_MAX: "${INTERVAL_MAX:-300}"
+
+    volumes:
+      # Mount your local voice folders into the container
+      # Left side  = path on your server PC
+      # Right side = path inside the container (must match env vars above)
+      - ./voice-start:/app/voice-start:ro
+      - ./voice-stop:/app/voice-stop:ro
+      - ./voice-random:/app/voice-random:ro
+
+    # discord.py needs a stable outbound connection
+    network_mode: "bridge"

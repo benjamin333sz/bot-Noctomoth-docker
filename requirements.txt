@@ -1,0 +1,5 @@
+# Noctomoth Discord bot dependencies
+# Tested with Python 3.12
+ 
+# Discord with voice support (PyNaCl for encryption, FFmpeg handled via system package)
+discord.py[voice]==2.3.2
